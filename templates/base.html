@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SettleFlow · Multi-Bank Optimizer{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">S</span><span>settle<span class="brand-light">flow</span><small>PAYMENT NETWORK LAB</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="side-nav">
+      <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}"><span>▦</span> Overview</a>
+      <a class="{{ 'active' if request.endpoint == 'transactions_page' else '' }}" href="{{ url_for('transactions_page') }}"><span>⇄</span> Obligations</a>
+      <a class="{{ 'active' if request.endpoint == 'optimize_page' else '' }}" href="{{ url_for('optimize_page') }}"><span>✳</span> Optimize</a>
+      <a class="{{ 'active' if request.endpoint == 'network_page' else '' }}" href="{{ url_for('network_page') }}"><span>⌘</span> Network graph</a>
+      <a class="{{ 'active' if request.endpoint == 'algorithms_page' else '' }}" href="{{ url_for('algorithms_page') }}"><span>⌁</span> Algorithms lab</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="live-dot"></div><div><b>Local workspace</b><small>Data saved in SQLite</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="breadcrumb">SETTLEMENT SYSTEM <span>/</span> {% block crumb %}OVERVIEW{% endblock %}</div><div class="top-right"><span class="status-pill"><i></i> SYSTEM READY</span><div class="avatar">FL</div></div></header>
+    <section class="page-wrap">
+      {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+      {% block content %}{% endblock %}
+      <footer>SETTLEFLOW <span>·</span> ALGORITHM DESIGN PROJECT <span class="footer-right">NETTING · FLOW · GRAPH THEORY</span></footer>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body></html>

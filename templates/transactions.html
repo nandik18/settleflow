@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Obligations · SettleFlow{% endblock %}{% block crumb %}OBLIGATIONS{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">INPUT MANAGEMENT / 02</div><h1>Obligation ledger</h1><p>Enter each payable as a directed edge from the debtor to the creditor.</p></div><div class="heading-actions"><a class="btn btn-secondary" href="{{ url_for('network_page') }}">View network ↗</a></div></div>
+<div class="content-grid ledger-grid">
+<section class="panel"><div class="panel-head"><div><div class="eyebrow">NEW EDGE</div><h2>Add obligation</h2></div><span class="step-count">01 / INPUT</span></div>
+<form class="form-stack" action="{{ url_for('add_transaction') }}" method="post">
+<label>Debtor bank <input name="debtor" placeholder="e.g. Bank A" required maxlength="50"></label>
+<div class="direction-line">owes <span>→</span></div>
+<label>Creditor bank <input name="creditor" placeholder="e.g. Bank B" required maxlength="50"></label>
+<label>Amount (INR) <div class="input-prefix"><span>₹</span><input name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></label>
+<label>Reference / note <input name="note" placeholder="Optional transaction reference"></label>
+<button class="btn btn-primary full-btn" type="submit">＋ Add to obligation ledger</button>
+</form><div class="form-note">Amounts are stored to the nearest paisa. A bank cannot owe itself.</div></section>
+<section class="panel ledger-panel"><div class="panel-head"><div><div class="eyebrow">CURRENT NETWORK</div><h2>Recorded obligations <span class="count-badge">{{ data.transactions|length }}</span></h2></div><form action="{{ url_for('clear_transactions') }}" method="post" onsubmit="return confirm('Clear all obligations from this workspace?')"><button class="btn btn-quiet" {% if not data.transactions %}disabled{% endif %}>Clear all</button></form></div>
+{% if data.transactions %}<div class="table-wrap"><table><thead><tr><th>DEBTOR</th><th></th><th>CREDITOR</th><th>AMOUNT</th><th></th></tr></thead><tbody>{% for t in data.transactions %}<tr><td><b>{{ t.debtor }}</b></td><td class="table-arrow">→</td><td><b>{{ t.creditor }}</b></td><td class="amount-cell">{{ t.amount_display }}</td><td><form action="{{ url_for('delete_transaction', tx_id=t.id) }}" method="post"><button class="delete-btn" title="Remove">×</button></form></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state compact"><div class="empty-icon">⇄</div><h3>No obligations recorded</h3><p>Use the form to add a payable relationship to the network.</p></div>{% endif %}</section></div>
+{% endblock %}
